@@ -3,7 +3,7 @@ import { useState, useMemo } from 'react';
 import { useRouter } from 'next/router';
 import PropTypes from 'prop-types';
 import Head from 'next/head';
-import { Roboto } from 'next/font/google';
+import localFont from 'next/font/local';
 import { ThemeProvider } from '@mui/material/styles';
 import CssBaseline from '@mui/material/CssBaseline';
 import { CacheProvider } from '@emotion/react';
@@ -12,9 +12,17 @@ import { getTheme } from '../theme';
 import createEmotionCache from '../createEmotionCache';
 import { useMediaQueryMatch } from 'src/hooks/use-media-query-match';
 
-const roboto = Roboto({
-  weight: ['300', '400', '500', '700'],
-  subsets: ['latin'],
+// Roboto served from the repo (src/fonts, latin subset, from
+// @fontsource/roboto — Apache-2.0) instead of next/font/google, which
+// downloads the files from Google Fonts at build time and has broken
+// Vercel builds when that download failed.
+const roboto = localFont({
+  src: [
+    { path: '../fonts/roboto-latin-300-normal.woff2', weight: '300', style: 'normal' },
+    { path: '../fonts/roboto-latin-400-normal.woff2', weight: '400', style: 'normal' },
+    { path: '../fonts/roboto-latin-500-normal.woff2', weight: '500', style: 'normal' },
+    { path: '../fonts/roboto-latin-700-normal.woff2', weight: '700', style: 'normal' },
+  ],
   display: 'swap',
   fallback: ['Helvetica', 'Arial', 'sans-serif'],
 });
