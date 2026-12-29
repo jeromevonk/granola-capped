@@ -1,8 +1,7 @@
 import { apiHandler, postgresqlRepo } from 'src/helpers/api';
 
-// Called by Vercel Cron (see vercel.json) so Aiven's free plan sees regular
-// activity and doesn't power the database off. Four once-a-day entries
-// because the Hobby plan rejects any single schedule that runs more often.
+// Called hourly by Vercel Schedules (see vercel.json) so Aiven's free plan
+// sees regular activity and doesn't power the database off.
 export default apiHandler({
   get: keepAlive
 });
