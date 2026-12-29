@@ -1,4 +1,5 @@
 export const postgresqlRepo = {
+  ping,
   getCategories,
   createCategory,
   editCategory,
@@ -109,6 +110,14 @@ const EXPENSE_COLUMNS = [
   'amount_paid as amountPaid',
   'amount_reimbursed as amountReimbursed',
 ];
+
+// ------------------------------------------
+// Keep-alive
+// ------------------------------------------
+// Reads a real table (not just SELECT 1) so it counts as actual usage
+async function ping() {
+  return knex('users').select('id').first();
+}
 
 // ------------------------------------------
 // Categories

@@ -21,6 +21,16 @@ Integration tests use a separate `granola_test` database — create it once with
 `database/setup_test_db.sh` (reads the same `database/.env`).
 
 
+## Production database
+
+Aiven's free plan powers off services it considers inactive (it happened on
+2026-12-29).
+
+- **Keep-alive**: Vercel Cron calls `/api/cron/keep-alive` four times a day
+  (`backend-frontend/vercel.json`). Requires `CRON_SECRET` in the Vercel
+  production environment. Aiven doesn't document what counts as activity, so
+  this is best effort.
+
 ## Modernization (July 2026)
 
 Guided by a full technical audit. Done so far:

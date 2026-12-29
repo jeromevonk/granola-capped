@@ -13,6 +13,8 @@ function jwtMiddleware(req, res) {
       '/api/users/register',
       '/api/users/authenticate',
       '/api/status',
+      // checks CRON_SECRET itself
+      '/api/cron/keep-alive',
     ],
   });
 
